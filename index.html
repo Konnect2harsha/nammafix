@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101b2d" />
+  <meta name="description" content="NammaFix helps neighbours report, support and track local community problems." />
+  <title>NammaFix — Better streets start together</title>
+  <style>
+    :root{--ink:#132238;--muted:#718096;--paper:#f4f7fb;--card:#fff;--navy:#101b2d;--teal:#17b89a;--line:#e7edf4;--amber:#f2ad4b;--red:#e66b68;--shadow:0 16px 45px rgba(18,37,60,.08)}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1200px;margin:auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;font-size:22px;letter-spacing:-.7px}.logo{width:42px;height:42px;border-radius:14px;background:var(--teal);display:grid;place-items:center;color:#062a2a;font-size:22px}.brand small{display:block;font-size:10px;letter-spacing:1.7px;color:var(--muted);font-weight:700;margin-top:-3px}.top-right{display:flex;align-items:center;gap:12px}.location{color:var(--muted);font-size:13px}.pill{background:#e6f8f4;color:#087e6a;padding:8px 12px;border-radius:99px;font-size:12px;font-weight:750}
+    .hero{background:var(--navy);color:white;border-radius:28px;padding:34px;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;overflow:hidden;position:relative;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff18;border-radius:50%;right:-70px;top:-160px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}.eyebrow{color:#70dfc8;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.04;letter-spacing:-2px;margin:12px 0}.hero p{color:#c1ccda;max-width:560px;margin:0 0 22px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800}.btn-primary{background:var(--teal);color:#062a2a}.btn-ghost{background:#ffffff14;color:white;border:1px solid #ffffff26}.hero-art{display:grid;place-items:center;position:relative;z-index:1}.city-card{width:min(100%,280px);background:#192a40;border:1px solid #ffffff20;border-radius:22px;padding:18px;transform:rotate(3deg)}.city-card .map{height:145px;border-radius:15px;background:linear-gradient(135deg,#243e55,#1a665f);position:relative;overflow:hidden}.road{position:absolute;background:#d2e4dc;width:130%;height:13px;left:-15%;top:62px;transform:rotate(-24deg);border-radius:99px;opacity:.8}.road.two{top:100px;transform:rotate(35deg);height:9px;opacity:.5}.pin{position:absolute;left:54%;top:34%;width:24px;height:24px;border-radius:50% 50% 50% 0;background:#ffbd66;transform:rotate(-45deg);border:4px solid #fff}.city-card strong{display:block;margin-top:14px}.city-card small{color:#9fb1c5}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.stat,.panel,.issue{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 20px #1a2b4210}.stat{padding:17px}.stat span{color:var(--muted);font-size:12px;font-weight:700}.stat strong{display:block;font-size:27px;letter-spacing:-1px;margin-top:4px}.stat em{font-style:normal;font-size:11px;color:#0d9b7e;font-weight:750}
+    .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:18px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 14px}.section-head h2{font-size:20px;letter-spacing:-.5px;margin:0}.muted{color:var(--muted);font-size:13px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;color:var(--muted);padding:8px 12px;border-radius:99px;font-size:12px;font-weight:750}.filter.active{background:var(--navy);color:white;border-color:var(--navy)}
+    .issue-list{display:grid;gap:11px}.issue{padding:16px;display:grid;grid-template-columns:48px 1fr auto;gap:13px;align-items:start}.issue-icon{width:46px;height:46px;border-radius:14px;background:#edf5f7;display:grid;place-items:center;font-size:22px}.issue h3{font-size:15px;margin:0 0 3px}.issue p{font-size:12px;color:var(--muted);margin:0}.issue-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.tag{font-size:10px;font-weight:800;border-radius:99px;padding:5px 8px;background:#f0f3f7;color:#65758a}.status-open{background:#fff2df;color:#a6660d}.status-progress{background:#eaf1ff;color:#3b65ad}.status-resolved{background:#e6f8f1;color:#0a8669}.vote{border:1px solid var(--line);background:white;border-radius:12px;padding:8px 10px;color:var(--ink);font-weight:800;min-width:56px}.vote.voted{background:#e6f8f4;border-color:#b6eee0;color:#07816c}.side{display:grid;gap:15px;align-content:start}.panel{padding:19px}.panel h3{margin:0 0 12px;font-size:16px}.impact{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.impact:last-child{border:0}.impact-icon{width:36px;height:36px;border-radius:11px;background:#f0f5f7;display:grid;place-items:center}.impact strong{display:block;font-size:13px}.impact small{color:var(--muted);font-size:11px}.tip{background:#e9f8f4;border:1px solid #c8eee4;border-radius:16px;padding:16px;color:#176b5d;font-size:13px}.tip strong{display:block;margin-bottom:4px}
+    .modal-backdrop{position:fixed;inset:0;background:#0b1728a8;display:none;place-items:center;padding:18px;z-index:5}.modal-backdrop.show{display:grid}.modal{background:white;border-radius:22px;padding:24px;width:min(100%,520px);box-shadow:0 25px 80px #0004;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal h2{font-size:22px;margin:0}.close{border:0;background:#f0f3f7;border-radius:50%;width:34px;height:34px;font-size:19px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:12px;font-weight:800;color:#4a5a6d}.field input,.field select,.field textarea{width:100%;border:1px solid #dce4ed;border-radius:11px;padding:11px 12px;background:#fbfcfe;color:var(--ink);outline-color:var(--teal)}.field textarea{min-height:85px;resize:vertical}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.btn-cancel{background:#eef2f6;color:#4d5c70}.empty{padding:35px;text-align:center;color:var(--muted);background:white;border:1px dashed #cbd6e2;border-radius:18px}
+    footer{padding:28px 0 8px;text-align:center;color:#8b98a8;font-size:11px}footer strong{color:#526174}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding:26px}.hero-art{display:none}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.shell{padding:15px}.location{display:none}.hero{border-radius:21px}.issue{grid-template-columns:42px 1fr}.issue-icon{width:40px;height:40px}.vote{grid-column:2;justify-self:start}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.section-head{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><div class="logo">⌁</div><div>NammaFix<small>SMALL REPORTS. BIG CHANGE.</small></div></div>
+      <div class="top-right"><span class="location" id="locationLabel">📍 Your neighbourhood</span><span class="pill">COMMUNITY POWERED</span></div>
+    </header>
+    <section class="hero">
+      <div><div class="eyebrow">Your street. Your voice. Your impact.</div><h1>See a problem?<br/>Let's fix it together.</h1><p>From overflowing bins to broken streetlights, make local issues visible and help your neighbourhood move forward.</p><div class="hero-actions"><button class="btn btn-primary" id="openReport">＋ Report a problem</button><button class="btn btn-ghost" id="locateMe">◎ Use my location</button></div></div>
+      <div class="hero-art"><div class="city-card"><div class="map"><div class="road"></div><div class="road two"></div><div class="pin"></div></div><strong>Your neighbourhood, improving.</strong><small>Every report is a step forward.</small></div></div>
+    </section>
+    <section class="stats" aria-label="Community statistics">
+      <div class="stat"><span>ISSUES REPORTED</span><strong id="totalCount">0</strong><em>Community voice</em></div>
+      <div class="stat"><span>RESOLVED</span><strong id="resolvedCount">0</strong><em>Progress that matters</em></div>
+      <div class="stat"><span>NEEDS ATTENTION</span><strong id="openCount">0</strong><em>Let's get moving</em></div>
+      <div class="stat"><span>COMMUNITY SUPPORT</span><strong id="supportCount">0</strong><em>Total upvotes</em></div>
+    </section>
+    <div class="layout">
+      <section>
+        <div class="section-head"><div><h2>Neighbourhood pulse</h2><div class="muted">Problems people are talking about</div></div><div class="filters" id="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Open">Open</button><button class="filter" data-filter="In progress">In progress</button><button class="filter" data-filter="Resolved">Resolved</button></div></div>
+        <div class="issue-list" id="issueList"></div>
+      </section>
+      <aside class="side">
+        <div class="panel"><h3>Community spotlight</h3><div class="impact"><div class="impact-icon">💡</div><div><strong>Light up safer streets</strong><small>Report streetlights that aren't working</small></div></div><div class="impact"><div class="impact-icon">🛣️</div><div><strong>Smoother daily commutes</strong><small>Flag potholes and damaged roads</small></div></div><div class="impact"><div class="impact-icon">🌱</div><div><strong>Cleaner shared spaces</strong><small>Help identify waste hotspots</small></div></div></div>
+        <div class="tip"><strong>💚 The NammaFix promise</strong>Be respectful, share accurate details, and never post private information. This demo helps neighbours organise reports; it does not automatically notify government departments.</div>
+        <div class="panel"><h3>How it works</h3><div class="impact"><div class="impact-icon">📸</div><div><strong>1. Spot it</strong><small>Describe the local issue</small></div></div><div class="impact"><div class="impact-icon">🙌</div><div><strong>2. Support it</strong><small>Upvote issues that matter</small></div></div><div class="impact"><div class="impact-icon">✅</div><div><strong>3. Track it</strong><small>Follow progress to resolution</small></div></div></div>
+      </aside>
+    </div>
+    <footer>Built with purpose by <strong>NammaFix</strong> · A civic-tech portfolio prototype · Your community, your change.</footer>
+  </main>
+  <div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="reportForm"><div class="modal-head"><h2 id="modalTitle">Raise your voice</h2><button type="button" class="close" id="closeModal" aria-label="Close">×</button></div>
+      <div class="field"><label for="issueTitle">What's the problem?</label><input id="issueTitle" maxlength="70" required placeholder="e.g. Streetlight not working" /></div>
+      <div class="field"><label for="category">Category</label><select id="category"><option>Roads & potholes</option><option>Waste & cleanliness</option><option>Water & drainage</option><option>Streetlights</option><option>Public safety</option><option>Other</option></select></div>
+      <div class="field"><label for="area">Area / landmark</label><input id="area" maxlength="70" required placeholder="e.g. Near the community park" /></div>
+      <div class="field"><label for="description">A few details</label><textarea id="description" maxlength="240" required placeholder="Help neighbours understand what is happening..."></textarea></div>
+      <div class="field"><label for="photoNote">Photo note (optional)</label><input id="photoNote" maxlength="100" placeholder="Describe a photo you would attach in a future version" /></div>
+      <div class="form-actions"><button type="button" class="btn btn-cancel" id="cancelReport">Cancel</button><button class="btn btn-primary" type="submit">Publish report ↗</button></div>
+    </form>
+  </div>
+  <script>
+    const starterIssues = [
+      {id:1,title:'Deep pothole near the bus stop',category:'Roads & potholes',area:'Main Road · Example neighbourhood',description:'A large pothole is making two-wheelers swerve into traffic.',status:'Open',votes:18,icon:'🛣️'},
+      {id:2,title:'Garbage overflowing beside the park',category:'Waste & cleanliness',area:'Community Park · Example neighbourhood',description:'The bin has been full for several days. The area needs attention.',status:'In progress',votes:12,icon:'🗑️'},
+      {id:3,title:'Streetlight is working again',category:'Streetlights',area:'Lane 4 · Example neighbourhood',description:'Residents reported the light outage and it has now been fixed.',status:'Resolved',votes:9,icon:'💡'},
+      {id:4,title:'Water leaking from roadside pipe',category:'Water & drainage',area:'Market Junction · Example neighbourhood',description:'Water is continuously flowing onto the road.',status:'Open',votes:7,icon:'💧'}
+    ];
+    const icons={'Roads & potholes':'🛣️','Waste & cleanliness':'🗑️','Water & drainage':'💧','Streetlights':'💡','Public safety':'🛡️','Other':'📍'};
+    let issues = JSON.parse(localStorage.getItem('nammafix-issues') || 'null') || starterIssues;
+    let voted = JSON.parse(localStorage.getItem('nammafix-voted') || '[]');
+    let activeFilter = 'All';
+    const $ = id => document.getElementById(id);
+    function save(){localStorage.setItem('nammafix-issues',JSON.stringify(issues));localStorage.setItem('nammafix-voted',JSON.stringify(voted));}
+    function render(){
+      $('totalCount').textContent=issues.length;
+      $('resolvedCount').textContent=issues.filter(x=>x.status==='Resolved').length;
+      $('openCount').textContent=issues.filter(x=>x.status!=='Resolved').length;
+      $('supportCount').textContent=issues.reduce((n,x)=>n+x.votes,0);
+      const shown=issues.filter(x=>activeFilter==='All'||x.status===activeFilter);
+      $('issueList').innerHTML=shown.length?shown.map(x=>`<article class="issue"><div class="issue-icon">${x.icon}</div><div><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.area)} · ${escapeHTML(x.category)}</p><div class="issue-meta"><span class="tag ${x.status==='Open'?'status-open':x.status==='In progress'?'status-progress':'status-resolved'}">${x.status}</span><span class="tag">${x.votes} neighbours support</span></div><p style="margin-top:8px">${escapeHTML(x.description)}</p></div><button class="vote ${voted.includes(x.id)?'voted':''}" data-vote="${x.id}" aria-label="Support ${escapeHTML(x.title)}">${voted.includes(x.id)?'♥':'♡'} ${x.votes}</button></article>`).join(''):'<div class="empty">No reports in this view yet. Be the first to raise an issue.</div>';
+      document.querySelectorAll('[data-vote]').forEach(b=>b.addEventListener('click',()=>vote(Number(b.dataset.vote))));
+    }
+    function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function vote(id){const item=issues.find(x=>x.id===id);if(!item)return;if(voted.includes(id)){item.votes=Math.max(0,item.votes-1);voted=voted.filter(v=>v!==id)}else{item.votes++;voted.push(id)}save();render();}
+    function openModal(){$('reportModal').classList.add('show');$('issueTitle').focus()}
+    function closeModal(){$('reportModal').classList.remove('show')}
+    $('openReport').addEventListener('click',openModal);$('closeModal').addEventListener('click',closeModal);$('cancelReport').addEventListener('click',closeModal);
+    $('reportModal').addEventListener('click',e=>{if(e.target===$('reportModal'))closeModal()});
+    $('reportForm').addEventListener('submit',e=>{e.preventDefault();const category=$('category').value;issues.unshift({id:Date.now(),title:$('issueTitle').value.trim(),category,area:$('area').value.trim(),description:$('description').value.trim()+( $('photoNote').value.trim()?' Photo note: '+$('photoNote').value.trim():''),status:'Open',votes:0,icon:icons[category]||'📍'});save();render();e.target.reset();closeModal();});
+    $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();});
+    $('locateMe').addEventListener('click',()=>{if(!navigator.geolocation){$('locationLabel').textContent='📍 Location unavailable';return} $('locateMe').textContent='Finding location…';navigator.geolocation.getCurrentPosition(pos=>{$('locationLabel').textContent=`📍 ${pos.coords.latitude.toFixed(3)}, ${pos.coords.longitude.toFixed(3)}`;$('locateMe').textContent='✓ Location found'},()=>{$('locationLabel').textContent='📍 Location permission not granted';$('locateMe').textContent='◎ Use my location'},{timeout:8000});});
+    render();
+  </script>
+</body>
+</html>
